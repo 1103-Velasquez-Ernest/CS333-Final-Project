@@ -25,3 +25,16 @@ class TestVideoGamesSalesCLI(unittest.TestCase):
         VideoGameSalesCLI(db)
 
         conn.cursor.assert_called_once()
+
+    def test_highest_selling_returns_when_no_genres(self):      # Check that the function exits with only one execution, as a result of no genres being present
+        db = Mock()
+        cli = VideoGameSalesCLI(db)
+        cli.cur.fetchall.return_value = []
+        cli.highest_selling_by_genre_region()
+
+        self.assertEqual(cli.cur.execute.call_count, 1)
+
+    def 
+
+if __name__ == "__main__":
+    unittest.main()

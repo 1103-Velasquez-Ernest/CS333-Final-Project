@@ -74,3 +74,6 @@ class TestLoadData(unittest.TestCase):
         test_game_insert = cur.execute.call_args_list[6].args[1]
         
         self.assertEqual(test_game_insert, ('Game A', 2, 1, 3, 2025))
+
+if __name__ == "__main__":
+    unittest.main()
