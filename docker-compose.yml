@@ -2,9 +2,9 @@ services:
   db:
     image: postgres:18
     environment:
-      POSTGRES_DB: ${DB_NAME}
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-videogamesales}
+      POSTGRES_USER: ${DB_USER:-cs457finalproject}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-localpassword}
     volumes:
       - postgres_data:/var/lib/postgresql
       - ./schema_dump.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
@@ -17,9 +17,9 @@ services:
   app:
     build: .
     environment:
-      DB_NAME: ${DB_NAME}
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-videogamesales}
+      DB_USER: ${DB_USER:-cs457finalproject}
+      DB_PASSWORD: ${DB_PASSWORD:-localpassword}
       DB_HOST: db
       DB_PORT: 5432
     depends_on:
