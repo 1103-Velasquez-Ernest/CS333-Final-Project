@@ -22,7 +22,30 @@ class TestDatabase(unittest.TestCase):
         self.assertTrue(db.conn.autocommit)
         mock_connect.assert_called_once_with(db.conn_info)
 
-    
+    def test_database_close(self):                      # Check close is called successfully
+        db = Database("test_database", "test_user", "test_password")
+        db.conn = Mock()
+        db.close()
+
+        db.conn.close.assert_called_once()
+
+    @patch('database.psycopg.connect')
+    def test_database_get_connection_creates_connection(self, mock_connect):    # Check that a new database connection is made when there's no existing one
+        db = Database("test_database", "test_user", "test_password")
+        mock_connect.return_value = Mock()
+        result = db.get_connection()
+
+        self.assertEqual(result, mock_connect.return_value)
+        mock_connect.assert_called_once_with(db.conn_info)
+
+    def test_database_get_connection_uses_existing(self):    # Check that existing database connection gets used
+        db = Database("test_database", "test_user", "test_password")
+        db.conn = Mock()
+        result = db.get_connection()
+
+        self.assertEqual(result, db.conn)
+
+    def 
     
 if __name__ == "__main__":
     unittest.main()
