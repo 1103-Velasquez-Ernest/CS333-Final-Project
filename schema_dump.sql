@@ -312,3 +312,5 @@ ALTER TABLE ONLY public.sales
 
 \unrestrict 3S3d3fAJi5YRqT6P6LH98GDRSQfmedDqKcAWytW63vfUmXhhvx4eoVA7GHFDwCG
 
+ALTER TABLE public.games
+ADD CONSTRAINT games_name_platform_key UNIQUE (name, platform_id);

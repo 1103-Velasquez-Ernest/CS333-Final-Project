@@ -12,7 +12,7 @@ from load_data_pandas import load_data
 from video_game_sales_cli import VideoGameSalesCLI
 
 def main():
-	db = Database(dbname = os.getenv("DB_NAME"), user = os.getenv("DB_USER"), password = os.getenv("DB_PASSWORD"))
+	db = Database(dbname = os.getenv("DB_NAME"), user = os.getenv("DB_USER"), password = os.getenv("DB_PASSWORD"), host = os.getenv("DB_HOST"), port = int(os.getenv("DB_PORT")))
 	db.connect()		# Open the database connection
 	db.clear_existing_tables() # Clear existing tables first if needed to avoid conflicts
 	load_data(db)		# Now load in the data into the database
