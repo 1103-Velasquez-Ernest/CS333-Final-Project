@@ -6,11 +6,29 @@ from database import Database
 from unittest.mock import patch, Mock
 
 class TestDatabase(unittest.TestCase):
-    def test_database_initialization(self):             # Check for correct database initialization
+    def test_database_initialization_none(self):            # Check for database initialization starting with None as connection
         db = Database(dbname = "test_database", user = "test_user", password = "test_password")
         self.assertIsNone(db.conn)
+
+    def test_database_initialization_name(self):             # Check for correct storage of database name
+        db = Database(dbname = "test_database", user = "test_user", password = "test_password")
         self.assertIn("dbname=test_database", db.conn_info)
+
+    def test_database_initialization_user(self):             # Check for correct storage of database user
+        db = Database(dbname = "test_database", user = "test_user", password = "test_password")
         self.assertIn("user=test_user", db.conn_info)
+
+    def test_database_initialization_password(self):         # Check for correct storage of database password
+        db = Database(dbname = "test_database", user = "test_user", password = "test_password")
+        self.assertIn("password=test_password", db.conn_info)
+
+    def test_database_initialization_host(self):             # Check for correct storage of database host
+        db = Database(dbname = "test_database", user = "test_user", password = "test_password")
+        self.assertIn("host=localHost", db.conn_info)
+
+    def test_database_initialization_port(self):             # Check for correct storage of database port
+        db = Database(dbname = "test_database", user = "test_user", password = "test_password")
+        self.assertIn("port=5432", db.conn_info)
 
     @patch('database.psycopg.connect')          
     def test_database_connect(self, mock_connect):      # Check to ensure the database connection is established properly
@@ -44,8 +62,6 @@ class TestDatabase(unittest.TestCase):
         result = db.get_connection()
 
         self.assertEqual(result, db.conn)
-
-    def 
     
 if __name__ == "__main__":
     unittest.main()
