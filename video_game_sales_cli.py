@@ -4,10 +4,11 @@
 from database import Database
 
 class VideoGameSalesCLI:
-	def __init__(self, db: Database):
+	def __init__(self, db: Database, input_function=input):
 		self.db = db
 		self.conn = db.get_connection()
 		self.cur = self.conn.cursor()
+		self.input_function = input_function
 
 	def show_menu(self):
 		print("\n===== Explore Sales of Video Games! =====")
@@ -28,7 +29,7 @@ class VideoGameSalesCLI:
 			print(f"  {i}.  {name}")
 
 		try: 
-			genreChoice = int(input("Enter genre number: "))
+			genreChoice = int(self.input_function("Enter genre number: "))
 			genre_id, genre_name = genres[genreChoice - 1]
 			if genreChoice < 1 or genreChoice > len(genres):
 				print("Invalid choice.")
@@ -43,7 +44,7 @@ class VideoGameSalesCLI:
 			print(f"  {i}.  {r}")
 
 		try:
-			regionChoice = int(input("Enter region number: "))
+			regionChoice = int(self.input_function("Enter region number: "))
 			if regionChoice < 1 or regionChoice > 4:
 				print("Invalid choice.")
 				return
@@ -68,7 +69,7 @@ class VideoGameSalesCLI:
 			print("No data found for that genre/region.")
 
 	def games_by_publisher_year(self):
-		pFirstLetter = input("Enter the first letter of the publisher you'd like to inspect: ").strip()
+		pFirstLetter = self.input_function("Enter the first letter of the publisher you'd like to inspect: ").strip()
 		if not pFirstLetter.isalpha() or len(pFirstLetter) != 1:
 			print("Please enter a single letter.")
 			return
@@ -90,7 +91,7 @@ class VideoGameSalesCLI:
 			print(f"{i}. {pname}")
 
 		try:
-			choice = int(input("\nEnter the number of the publisher you'd like to inspect: "))
+			choice = int(self.input_function("\nEnter the number of the publisher you'd like to inspect: "))
 			if choice < 1 or choice > len(matches):
 				print("Invalid choice.")
 				return
@@ -100,7 +101,7 @@ class VideoGameSalesCLI:
 
 		publisher_id, publisher_name = matches[choice - 1]	
 
-		yearChoice = input("Enter a year between 1980 and 2020: ").strip()
+		yearChoice = self.input_function("Enter a year between 1980 and 2020: ").strip()
 		if not yearChoice.isdigit():
 			print("\nInvalid input. Please enter a valid number.")
 			return
@@ -127,7 +128,7 @@ class VideoGameSalesCLI:
 			print("\nNo games found from that publisher for that year.")
 
 	def total_global_sales_by_category(self):
-		cat = input("Enter 'genre' or 'platform': ").strip().lower()
+		cat = self.input_function("Enter 'genre' or 'platform': ").strip().lower()
 		if cat == "genre":
 			self.cur.execute("""
 				SELECT ge.genre_name, SUM(s.global_sales)
@@ -159,7 +160,7 @@ class VideoGameSalesCLI:
 	def run(self):
 		while True:
 			self.show_menu()
-			userChoice = input("\nEnter choice: ").strip()
+			userChoice = self.input_function("\nEnter choice: ").strip()
 			if userChoice == "1":
 				self.highest_selling_by_genre_region()
 			elif userChoice == "2":
