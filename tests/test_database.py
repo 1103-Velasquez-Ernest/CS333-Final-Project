@@ -3,13 +3,26 @@
 
 import unittest
 from database import Database
+from unittest.mock import patch, Mock
 
 class TestDatabase(unittest.TestCase):
-    def test_database_initialization(self):
+    def test_database_initialization(self):             # Check for correct database initialization
         db = Database(dbname = "test_database", user = "test_user", password = "test_password")
         self.assertIsNone(db.conn)
         self.assertIn("dbname=test_database", db.conn_info)
         self.assertIn("user=test_user", db.conn_info)
+
+    @patch('database.psycopg.connect')          
+    def test_database_connect(self, mock_connect):      # Check to ensure the database connection is established properly
+        db = Database("test_database", "test_user", "test_password")
+        mock_connect.return_value = Mock()
+        db.connect()
+
+        self.assertEqual(db.conn, mock_connect.return_value)
+        self.assertTrue(db.conn.autocommit)
+        mock_connect.assert_called_once_with(db.conn_info)
+
+    
     
 if __name__ == "__main__":
     unittest.main()
