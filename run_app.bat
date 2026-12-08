@@ -13,17 +13,17 @@ if errorlevel 1 goto error
 
 echo.
 echo Starting PostgreSQL...
-docker compose -f docker-compose.deploy.yml up -d db
+docker compose -f docker-compose.yml up -d db
 
 if errorlevel 1 goto error
 
 echo.
 echo Launching application...
-docker compose -f docker-compose.deploy.yml run --rm app
+docker compose -f docker-compose.yml run --rm app
 
 echo.
 echo Stopping database container...
-docker compose -f docker-compose.deploy.yml down
+docker compose -f docker-compose.yml down
 
 echo.
 echo Application closed.
