@@ -2,7 +2,7 @@ services:
   db:
     image: postgres:18
     environment:
-      POSTGRES_DB: ${DB_NAME:-videogamesales}
+      POSTGRES_DB: ${DB_NAME:-videogames}
       POSTGRES_USER: ${DB_USER:-cs457finalproject}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-localpassword}
     volumes:
@@ -15,9 +15,9 @@ services:
       retries: 5
 
   app:
-    build: .
+    image: video-game-sales-cli:latest
     environment:
-      DB_NAME: ${DB_NAME:-videogamesales}
+      DB_NAME: ${DB_NAME:-videogames}
       DB_USER: ${DB_USER:-cs457finalproject}
       DB_PASSWORD: ${DB_PASSWORD:-localpassword}
       DB_HOST: db

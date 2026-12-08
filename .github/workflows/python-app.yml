@@ -40,13 +40,17 @@ jobs:
         coverage report --omit="tests/*" -m
     - name: Build Docker image
       run: |
-        docker build -t video-game-sales-cli:${{ github.sha }} .
+        docker build -t video-game-sales-cli:latest -t video-game-sales-cli:${{ github.sha }} .
     - name: Save Docker image
       run: |
-        docker save video-game-sales-cli:${{ github.sha }} -o video-game-sales-cli.tar
-    - name: Upload Docker image artifact
+        docker save video-game-sales-cli:latest -o video-game-sales-cli.tar
+    - name: Prepare deployment package
+      run: |
+        mkdir -p deployment-package
+        cp video-game-sales-cli.tar docker-compose.yml schema_dump.sql run_app.bat deployment-package/
+    - name: Upload deployment package
       uses: actions/upload-artifact@v4
       with:
-        name: video-game-sales-cli-image
-        path: video-game-sales-cli.tar
+        name: video-game-sales-deployment
+        path: deployment-package/
         retention-days: 7

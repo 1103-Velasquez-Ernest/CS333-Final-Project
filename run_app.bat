@@ -2,20 +2,28 @@
 cd /d "%~dp0"
 
 echo ======================================
-echo     Video Game Sales Application
+echo   Video Game Sales Deployment
 echo ======================================
 echo.
 
-echo Starting PostgreSQL...
-docker compose up -d db
+echo Loading packaged application...
+docker load -i video-game-sales-cli.tar
 
 if errorlevel 1 goto error
 
 echo.
-echo Building and launching application...
-docker compose run --build --rm app
+echo Starting PostgreSQL...
+docker compose -f docker-compose.deploy.yml up -d db
 
 if errorlevel 1 goto error
+
+echo.
+echo Launching application...
+docker compose -f docker-compose.deploy.yml run --rm app
+
+echo.
+echo Stopping database container...
+docker compose -f docker-compose.deploy.yml down
 
 echo.
 echo Application closed.
