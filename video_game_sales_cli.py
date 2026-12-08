@@ -11,7 +11,7 @@ class VideoGameSalesCLI:
 		self.input_function = input_function
 
 	def show_menu(self):
-		print("\n===== Explore Sales of Video Games! =====")
+		print("\n===== Explore Sales of Video Games! (333 Update) =====")
 		print("1. Highest-selling game by genre and region")
 		print("2. List games by publisher and year")
 		print("3. Total global sales by genre or platform")

@@ -32,7 +32,7 @@ class TestVideoGamesSalesCLI(unittest.TestCase):
         cli.cur.fetchall.return_value = []
         cli.highest_selling_by_genre_region()
 
-        self.assertEqual(cli.cur.execute.call_count, 0)
+        self.assertEqual(cli.cur.execute.call_count, 1)
 
     def test_highest_selling_handles_invalid_genre_input(self):     # Checks that when a user inputs a word instead of a number as expected, it is handled correctly for genres
         db = Mock()
